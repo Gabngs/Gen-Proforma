@@ -1,0 +1,10 @@
+{
+  "appId": "com.wesa.proformas",
+  "appName": "WESA Proformas",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorSQLite": {
+      "androidIsEncryption": false
+    }
+  }
+}

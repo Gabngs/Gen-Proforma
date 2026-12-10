@@ -1,0 +1,31 @@
+{
+  "negocio": {
+    "nombre": "NOMBRE DEL SERVICIO",
+    "titular": "NOMBRE DEL TITULAR",
+    "logo": "logo.png"
+  },
+  "contacto": {
+    "direccion": "Dirección - Distrito",
+    "correo": "correo@ejemplo.com",
+    "telefonos": [
+      "(+51) 900000000"
+    ]
+  },
+  "pago": {
+    "titular": "NOMBRE DEL TITULAR",
+    "billeteras": [
+      {
+        "tipo": "Yape",
+        "numero": "900000000"
+      }
+    ],
+    "cuentas": [
+      {
+        "banco": "BCP",
+        "numero": "0000000000000",
+        "cci": "00000000000000000000"
+      }
+    ]
+  },
+  "moneda": "S/"
+}

@@ -1,0 +1,205 @@
+@font-face {
+  font-family: 'Questrial';
+  src: url('@expo-google-fonts/questrial/400Regular/Questrial_400Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --azul: #1f3a5f;
+  --naranja: #f28c28;
+  --fondo: #f4f5f8;
+  --borde: #dde1e8;
+  --texto: #23272f;
+  --suave: #626b7a;
+  --rojo: #b42318;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 17px/1.45 'Questrial', system-ui, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: calc(10px + var(--safe-area-inset-top, env(safe-area-inset-top))) 16px 10px;
+  background: white;
+  border-bottom: 3px solid var(--naranja);
+}
+
+header img { width: 118px; height: auto; }
+h1 { margin: 0; font-size: 1.15rem; font-weight: 400; color: var(--azul); text-align: right; }
+h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 400; color: var(--azul); }
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 12px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 4px rgb(31 58 95 / 8%);
+}
+
+label {
+  display: block;
+  min-width: 0;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+  color: var(--suave);
+}
+
+input, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: white;
+  font: inherit;
+  color: var(--texto);
+}
+
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 1px;
+}
+
+.item {
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 8px;
+}
+
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.subtotal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: var(--suave);
+}
+
+.subtotal output {
+  margin-top: 15px;
+  font-size: 1rem;
+  color: var(--azul);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+button {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--azul);
+  border-radius: 23px;
+  background: var(--azul);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled { opacity: 0.6; }
+button.secundario { background: white; color: var(--azul); }
+button.peligro { background: white; border-color: var(--borde); color: var(--rojo); }
+button.ancho { width: 100%; }
+
+button.quitar {
+  min-height: 32px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--rojo);
+  font-size: 0.9rem;
+}
+
+.fila-botones { display: flex; gap: 8px; }
+.agregar { margin-bottom: 10px; }
+.fila-botones button { flex: 1; }
+
+#resumen { margin: 4px 4px 12px; color: var(--suave); }
+
+.encima { display: flex; justify-content: space-between; gap: 12px; font-size: 1.05rem; }
+.encima strong { min-width: 0; font-weight: 400; color: var(--azul); overflow-wrap: anywhere; }
+.encima strong:last-child { flex-shrink: 0; }
+.guardada p { margin: 4px 0 12px; font-size: 0.9rem; color: var(--suave); overflow-wrap: anywhere; }
+.acciones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.acciones button { padding: 6px 4px; font-size: 0.9rem; }
+
+.barra {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid var(--borde);
+}
+
+.barra > * { max-width: 640px; margin-left: auto; margin-right: auto; }
+
+#aviso { margin-top: 0; margin-bottom: 0; padding: 8px 16px 0; color: var(--azul); }
+#aviso.error { color: var(--rojo); }
+#aviso:empty { display: none; }
+
+#barra-total { padding: 8px 12px; }
+#generar { flex: 1.5; }
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 4px 6px;
+  font-size: 1.35rem;
+  color: var(--azul);
+}
+
+.total strong { font-weight: 400; }
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--borde);
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+}
+
+nav button {
+  border: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--suave);
+}
+
+nav button[aria-current] { border-top-color: var(--naranja); color: var(--azul); }
+
+/* Con el teclado abierto queda poco alto: la barra deja de tapar el formulario. */
+@media (max-height: 480px) {
+  .barra { position: static; }
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>WESA Proformas</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="/src/estilos.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="WESA">
+    <h1 id="titulo">Nueva proforma</h1>
+  </header>
+
+  <main>
+    <section id="vista-nueva">
+      <form id="formulario" novalidate>
+        <div class="tarjeta">
+          <label>Cliente
+            <input id="cliente" list="lista-clientes" autocomplete="off" placeholder="Nombre del cliente">
+          </label>
+          <datalist id="lista-clientes"></datalist>
+          <label>Fecha
+            <input id="fecha" type="date">
+          </label>
+          <label>Zona (opcional)
+            <input id="zona" autocomplete="off" placeholder="Ej. Primer piso">
+          </label>
+        </div>
+
+        <div class="tarjeta">
+          <h2>Trabajos</h2>
+          <div id="items"></div>
+          <button type="button" id="agregar" class="secundario ancho">+ Agregar trabajo</button>
+        </div>
+      </form>
+
+      <div class="fila-botones">
+        <button type="button" id="solo-guardar" class="secundario">Guardar sin PDF</button>
+        <button type="button" id="nueva" class="secundario">Empezar otra</button>
+      </div>
+    </section>
+
+    <section id="vista-historial" hidden>
+      <div class="tarjeta">
+        <label>Buscar
+          <input id="filtro-texto" type="search" placeholder="Cliente, zona o trabajo">
+        </label>
+        <label>Cliente
+          <select id="filtro-cliente"></select>
+        </label>
+        <div class="dos">
+          <label>Desde
+            <input id="filtro-desde" type="date">
+          </label>
+          <label>Hasta
+            <input id="filtro-hasta" type="date">
+          </label>
+        </div>
+        <button type="button" id="limpiar-filtros" class="secundario ancho">Quitar filtros</button>
+      </div>
+      <p id="resumen"></p>
+      <div id="lista"></div>
+    </section>
+
+    <section id="vista-datos" hidden>
+      <form id="form-datos">
+        <div id="ajustes"></div>
+        <datalist id="lista-bancos"></datalist>
+        <button type="submit" class="ancho">Guardar mis datos</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="barra">
+    <p id="aviso" role="status"></p>
+    <div id="barra-total">
+      <div class="total">
+        <span>Total</span>
+        <strong id="total"></strong>
+      </div>
+      <div class="fila-botones">
+        <button type="button" id="descargar" class="secundario">Descargar</button>
+        <button type="submit" form="formulario" id="generar">Compartir PDF</button>
+      </div>
+    </div>
+    <nav>
+      <button type="button" data-vista="nueva">Nueva</button>
+      <button type="button" data-vista="historial">Historial</button>
+      <button type="button" data-vista="datos">Mis datos</button>
+    </nav>
+  </div>
+
+  <template id="plantilla-item">
+    <div class="item">
+      <label>Descripción
+        <input data-campo="descripcion" autocomplete="off" maxlength="300" placeholder="Ej. Techo y paredes">
+      </label>
+      <div class="numeros">
+        <label>Precio
+          <input data-campo="precio" inputmode="decimal" maxlength="10" placeholder="0.00">
+        </label>
+        <label>Cantidad
+          <input data-campo="cantidad" inputmode="decimal" maxlength="6" placeholder="1">
+        </label>
+        <div class="subtotal">
+          <span>Total</span>
+          <output></output>
+        </div>
+      </div>
+      <button type="button" class="quitar">Quitar</button>
+    </div>
+  </template>
+
+  <template id="plantilla-guardada">
+    <article class="tarjeta guardada">
+      <div class="encima">
+        <strong data-dato="cliente"></strong>
+        <strong data-dato="total"></strong>
+      </div>
+      <p data-dato="detalle"></p>
+      <div class="acciones">
+        <button type="button" data-accion="compartir">Compartir</button>
+        <button type="button" data-accion="descargar" class="secundario">Descargar</button>
+        <button type="button" data-accion="reusar" class="secundario">Reusar</button>
+        <button type="button" data-accion="borrar" class="peligro">Borrar</button>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

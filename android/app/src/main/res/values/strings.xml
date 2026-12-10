@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">WESA Proformas</string>
+    <string name="title_activity_main">WESA Proformas</string>
+    <string name="package_name">com.wesa.proformas</string>
+    <string name="custom_url_scheme">com.wesa.proformas</string>
+</resources>

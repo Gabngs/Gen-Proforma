@@ -1,0 +1,12 @@
+# Datos personales y bancarios: no subir al repositorio
+config.json
+
+node_modules/
+dist/
+
+# Base de datos local de la PC
+data/
+
+# Instaladores y original del logo
+*.apk
+WESA casa transparente.png
